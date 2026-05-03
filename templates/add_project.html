@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Add Project</h2>
+
+<form method="POST" enctype="multipart/form-data" class="card p-4 shadow">
+    {% csrf_token %}
+
+    <input type="text" name="title" class="form-control mb-2" placeholder="Title">
+
+    <textarea name="description" class="form-control mb-2" placeholder="Description"></textarea>
+
+    <input type="file" name="image" class="form-control mb-2">
+
+    <input type="text" name="github" class="form-control mb-2" placeholder="GitHub Link">
+
+    <input type="text" name="live" class="form-control mb-2" placeholder="Live Link">
+
+    <button class="btn btn-primary">Add Project</button>
+</form>
+
+{% endblock %}

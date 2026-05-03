@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h3 class="mb-3">Edit Project</h3>
+
+    <div class="card p-4 shadow-sm">
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- TITLE -->
+            <label class="mb-1">Project Title</label>
+            <input type="text" name="title"
+                   value="{{ project.title }}"
+                   class="form-control mb-3">
+
+            <!-- DESCRIPTION -->
+            <label class="mb-1">Description</label>
+            <textarea name="description"
+                      class="form-control mb-3"
+                      rows="4">{{ project.description }}</textarea>
+
+            <!-- CURRENT IMAGE -->
+            {% if project.image %}
+                <p class="mb-1">Current Image:</p>
+                <img src="{{ project.image.url }}"
+                     width="150"
+                     class="mb-3 rounded">
+            {% endif %}
+
+            <!-- NEW IMAGE -->
+            <label class="mb-1">Change Image</label>
+            <input type="file" name="image"
+                   class="form-control mb-3">
+
+            <!-- LINKS -->
+            <label class="mb-1">GitHub Link</label>
+            <input type="text" name="github"
+                   value="{{ project.github }}"
+                   class="form-control mb-3">
+
+            <label class="mb-1">Live Link</label>
+            <input type="text" name="live"
+                   value="{{ project.live }}"
+                   class="form-control mb-3">
+
+            <!-- BUTTON -->
+            <button class="btn btn-primary w-100">
+                Update Project
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
